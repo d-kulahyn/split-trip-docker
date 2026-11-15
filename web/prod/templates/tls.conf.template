@@ -32,6 +32,13 @@ server {
 
     # No security headers here: the API sets them itself (helmet, HSTS
     # included), and a second copy from nginx would only duplicate them.
+    # A trip photo upload (PH) takes up to 20 MB (the API's own bound,
+    # `TRIP_PHOTO_MAX_BYTES`); every other route keeps the 6 MB of nginx.conf.
+    location ~ ^/api/groups/[0-9a-fA-F-]{36}/trip/photos$ {
+        client_max_body_size 21m;
+        include /etc/nginx/snippets/nest-proxy.conf;
+    }
+
     location / {
         include /etc/nginx/snippets/nest-proxy.conf;
     }
