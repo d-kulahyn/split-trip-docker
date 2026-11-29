@@ -76,6 +76,7 @@ docker compose -f docker-compose.prod.yml exec split_trip_worker npm run console
 | Postgres | volume `pg_data` (infrastructure project) |
 | Redis (BullMQ jobs, append-only file) | volume `redis_data` |
 | Certificates | volume `letsencrypt` |
-| Uploaded avatars | volume `avatars` (application project) |
+| Uploaded avatars | volume `avatars` (application project; API and worker) |
+| Group logos (GL1) | volume `group_logos` (application project; API and worker) |
 
-Back up `pg_data` and `avatars`; the rest can be recreated.
+Back up `pg_data`, `avatars` and `group_logos`; the rest can be recreated.
